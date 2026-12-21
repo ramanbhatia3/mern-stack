@@ -1,15 +1,38 @@
-import React from 'react'
+import React from "react";
+import { Bookmark } from 'lucide-react'
 
-const Card = ({user}) => {
+
+const Card = ({ job }) => {
   return (
-    <div>
-      <div className="card">
-        <h1>{user}</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis, inventore.</p>
-        <button>View Profile</button>
+    <div className="card">
+      <div className="top">
+        <img src={job.logo} alt={`${job.company} logo`} />
+        <button type="button">
+          Save <Bookmark size={14} color="currentColor" />
+        </button>
+      </div>
+
+      <div className="center">
+        <h3>
+          {job.company} <span>{job.postedAt}</span>
+        </h3>
+        <h2>{job.role}</h2>
+        <div>
+          {job.tags.map((tag) => (
+            <h4 key={tag}>{tag}</h4>
+          ))}
+        </div>
+      </div>
+
+      <div className="bottom">
+        <div>
+          <h3>{job.salary}</h3>
+          <p>{job.location}</p>
+        </div>
+        <button type="button">Apply Now</button>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Card
+export default Card;
